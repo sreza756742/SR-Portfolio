@@ -114,7 +114,7 @@ const capabilities = [
               <div class="portfolio-project-index">{project.number}</div>
               <a class="portfolio-project-link" href={`${base}portfolio/${project.slug}/`}>
                 <figure class="portfolio-project-media">
-                  <img src={asset(project.image)} alt={`${project.title} project artwork`} loading="lazy" />
+                  <img src={asset(project.image)} alt={`${project.title} project artwork`} loading="eager" />
                 </figure>
                 <div class="portfolio-project-copy">
                   <div>

@@ -77,8 +77,8 @@ const { study } = Astro.props;
       </section>
 
       <section class="case-study-gallery shell" aria-label={`${study.title} visual studies`}>
-        <figure class="case-study-gallery-feature"><img src={asset(study.system)} alt={`${study.title} visual system study`} loading="lazy" /></figure>
-        <figure><img src={asset(study.image)} alt={`${study.title} detailed project view`} loading="lazy" /></figure>
+        <figure class="case-study-gallery-feature"><img src={asset(study.system)} alt={`${study.title} visual system study`} loading="eager" /></figure>
+        <figure><img src={asset(study.image)} alt={`${study.title} detailed project view`} loading="eager" /></figure>
       </section>
 
       <section class="case-study-end shell">
