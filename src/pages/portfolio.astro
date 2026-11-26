@@ -1,0 +1,197 @@
+---
+import "@fontsource-variable/manrope";
+import "../styles/global.css";
+
+const projects = [
+  {
+    number: "01",
+    slug: "effulgent",
+    title: "Effulgent",
+    discipline: "Brand identity · Art direction",
+    description: "A contained identity system with a luminous, editorial point of view.",
+    image: "/assets/work/effulgent.jpg",
+    presentation: "board"
+  },
+  {
+    number: "02",
+    slug: "forge-media",
+    title: "Forge Media",
+    discipline: "Brand strategy · Web design",
+    description: "A sharper digital presence for a media brand built around momentum.",
+    image: "/assets/work/forge-media.jpg",
+    presentation: "board"
+  },
+  {
+    number: "03",
+    slug: "gorgeous",
+    title: "Gorgeous",
+    discipline: "Brand design · Visual identity",
+    description: "A confident identity language shaped through color, form and detail.",
+    image: "/assets/work/gorgeous-brand-design.jpg",
+    presentation: "detail"
+  },
+  {
+    number: "04",
+    slug: "sanjid-r-identity",
+    title: "Sanjid R — Identity",
+    discipline: "Personal brand · Digital system",
+    description: "The visual system behind an independent design practice and its digital home.",
+    image: "/assets/work/sanjid-r-identity.jpg",
+    presentation: "detail"
+  }
+];
+
+const capabilities = [
+  ["01", "Identity", "The idea, language and visual system that make a brand recognisable."],
+  ["02", "Digital", "Responsive websites and interfaces that carry the thinking into use."],
+  ["03", "Direction", "A clear point of view across the details, from first frame to final touchpoint."]
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content="Selected identity, art direction and digital work by Sanjid R." />
+    <link rel="icon" type="image/png" href="/assets/brand/sanjid-r-mark-white.png" />
+    <title>Portfolio — Sanjid R</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header portfolio-header">
+      <a class="brand-mark brand-mark--icon" href="/" aria-label="Sanjid R, home">
+        <img src="/assets/brand/sanjid-r-mark-white.png" alt="" width="1024" height="690" />
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/portfolio" aria-current="page">Portfolio</a>
+        <a href="/#about">Studio</a>
+        <a href="/#services">Services</a>
+      </nav>
+      <a class="contact-link" href="/#contact">Contact <span aria-hidden="true">↘</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="portfolio-mobile-menu">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="mobile-menu" id="portfolio-mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+        <a href="/">Home</a>
+        <a href="/portfolio" aria-current="page">Portfolio</a>
+        <a href="/#about">Studio</a>
+        <a href="/#services">Services</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="portfolio-page">
+      <section class="portfolio-intro shell" aria-labelledby="portfolio-title">
+        <div class="portfolio-kicker">
+          <p class="eyebrow">Selected work · 2024—26</p>
+          <p class="portfolio-status"><span aria-hidden="true"></span> Independent designer · Auckland</p>
+        </div>
+        <div class="portfolio-intro-grid">
+          <h1 id="portfolio-title">Work with a point of view.</h1>
+          <p class="portfolio-intro-copy">A considered selection of identities, digital experiences and visual systems made to help ambitious ideas stand out.</p>
+        </div>
+        <a class="portfolio-scroll" href="#selected-work"><span>Explore the work</span><span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="portfolio-work shell" id="selected-work" aria-labelledby="selected-work-title">
+        <div class="portfolio-section-heading">
+          <div>
+            <p class="eyebrow">The archive</p>
+            <h2 id="selected-work-title">Case Studies</h2>
+          </div>
+          <p>Each project begins with a question and ends with a system that can move in the real world.</p>
+        </div>
+        <div class="portfolio-project-list">
+          {projects.map((project) => (
+            <article class={`portfolio-project portfolio-project--${project.presentation}`}>
+              <div class="portfolio-project-index">{project.number}</div>
+              <a class="portfolio-project-link" href={`/portfolio/${project.slug}`}>
+                <figure class="portfolio-project-media">
+                  <img src={project.image} alt={`${project.title} project artwork`} loading="lazy" />
+                </figure>
+                <div class="portfolio-project-copy">
+                  <div>
+                    <p class="eyebrow">{project.discipline}</p>
+                    <h3>{project.title}</h3>
+                  </div>
+                  <p>{project.description}</p>
+                  <span class="portfolio-project-arrow" aria-hidden="true">↗</span>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="portfolio-capabilities shell" aria-labelledby="capabilities-title">
+        <div class="portfolio-section-heading">
+          <div>
+            <p class="eyebrow">What moves the work</p>
+            <h2 id="capabilities-title">Capabilities</h2>
+          </div>
+          <p>Flexible enough for one focused project. Structured enough for a complete transformation.</p>
+        </div>
+        <div class="portfolio-capability-list">
+          {capabilities.map(([number, title, body]) => (
+            <article class="portfolio-capability">
+              <span>{number}</span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+              <span class="portfolio-project-arrow" aria-hidden="true">↗</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="portfolio-outro shell" aria-labelledby="portfolio-outro-title">
+        <p class="eyebrow">Have a project in mind?</p>
+        <h2 id="portfolio-outro-title">Let’s make the next thing feel unmistakably yours.</h2>
+        <a class="portfolio-cta" href="mailto:hello@sanjid-r.com?subject=Project%20enquiry%20for%20Sanjid%20R">Start a conversation <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer shell portfolio-footer">
+      <div class="footer-top">
+        <a class="brand-mark" href="/" aria-label="Back to home">
+          <img src="/assets/brand/sanjid-r-wordmark-white.png" alt="" width="2400" height="671" />
+        </a>
+        <p>Independent graphic designer<br />and web developer.</p>
+        <a href="#main">Back to top ↑</a>
+      </div>
+      <div class="footer-bottom">
+        <p>© {new Date().getFullYear()} Sanjid R</p>
+        <p>Auckland · New Zealand</p>
+      </div>
+    </footer>
+
+    <script>
+      const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      const mobileMenu = document.querySelector<HTMLElement>(".mobile-menu");
+      const closeMenu = () => {
+        menuToggle?.setAttribute("aria-expanded", "false");
+        menuToggle?.setAttribute("aria-label", "Open menu");
+        mobileMenu?.setAttribute("aria-hidden", "true");
+        mobileMenu?.classList.remove("is-open");
+        document.body.classList.remove("menu-open");
+      };
+
+      menuToggle?.addEventListener("click", () => {
+        const open = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!open));
+        menuToggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+        mobileMenu?.setAttribute("aria-hidden", String(open));
+        mobileMenu?.classList.toggle("is-open", !open);
+        document.body.classList.toggle("menu-open", !open);
+      });
+
+      mobileMenu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
+    </script>
+  </body>
+</html>

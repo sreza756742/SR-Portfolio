@@ -1,0 +1,118 @@
+---
+import "@fontsource-variable/manrope";
+import "../../styles/global.css";
+import { caseStudies } from "../../data/case-studies";
+
+export function getStaticPaths() {
+  return Object.keys(caseStudies).map((slug) => ({ params: { slug }, props: { study: caseStudies[slug as keyof typeof caseStudies] } }));
+}
+
+const { study } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content={`${study.title} case study by Sanjid R.`} />
+    <link rel="icon" type="image/png" href="/assets/brand/sanjid-r-mark-white.png" />
+    <title>{study.title} — Case Study — Sanjid R</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header portfolio-header">
+      <a class="brand-mark brand-mark--icon" href="/" aria-label="Sanjid R, home">
+        <img src="/assets/brand/sanjid-r-mark-white.png" alt="" width="1024" height="690" />
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/portfolio" aria-current="page">Portfolio</a>
+        <a href="/#about">Studio</a>
+        <a href="/#services">Services</a>
+      </nav>
+      <a class="contact-link" href="/#contact">Contact <span aria-hidden="true">↘</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="case-mobile-menu">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="mobile-menu" id="case-mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+        <a href="/">Home</a>
+        <a href="/portfolio">Portfolio</a>
+        <a href="/#about">Studio</a>
+        <a href="/#services">Services</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="case-study-page">
+      <section class="case-study-hero shell" aria-labelledby="case-study-title">
+        <a class="case-study-back" href="/portfolio">← Back to Case Studies</a>
+        <div class="case-study-heading">
+          <div>
+            <p class="eyebrow">{study.discipline}</p>
+            <h1 id="case-study-title">{study.title}</h1>
+          </div>
+          <p class="case-study-summary">{study.summary}</p>
+        </div>
+        <figure class="case-study-hero-media"><img src={study.image} alt={`${study.title} project artwork`} fetchpriority="high" /></figure>
+      </section>
+
+      <section class="case-study-overview shell" aria-labelledby="overview-title">
+        <div class="case-study-meta">
+          <div><dt>Client</dt><dd>{study.client}</dd></div>
+          <div><dt>Industry</dt><dd>{study.industry}</dd></div>
+          <div><dt>Role</dt><dd>{study.role}</dd></div>
+          <div><dt>Year</dt><dd>{study.year}</dd></div>
+        </div>
+        <div class="case-study-copy">
+          <p class="eyebrow">About {study.title}</p>
+          <h2 id="overview-title">A clear idea, carried through every detail.</h2>
+          <p>{study.overview}</p>
+          <p>{study.detail}</p>
+        </div>
+      </section>
+
+      <section class="case-study-gallery shell" aria-label={`${study.title} visual studies`}>
+        <figure class="case-study-gallery-feature"><img src={study.system} alt={`${study.title} visual system study`} loading="lazy" /></figure>
+        <figure><img src={study.image} alt={`${study.title} detailed project view`} loading="lazy" /></figure>
+      </section>
+
+      <section class="case-study-end shell">
+        <p class="eyebrow">Next project</p>
+        <a class="case-study-next" href="/portfolio">Back to all case studies <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer shell portfolio-footer">
+      <div class="footer-top">
+        <a class="brand-mark" href="/" aria-label="Back to home"><img src="/assets/brand/sanjid-r-wordmark-white.png" alt="" width="2400" height="671" /></a>
+        <p>Independent graphic designer<br />and web developer.</p>
+        <a href="#main">Back to top ↑</a>
+      </div>
+      <div class="footer-bottom"><p>© {new Date().getFullYear()} Sanjid R</p><p>Auckland · New Zealand</p></div>
+    </footer>
+
+    <script>
+      const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      const mobileMenu = document.querySelector<HTMLElement>(".mobile-menu");
+      const closeMenu = () => {
+        menuToggle?.setAttribute("aria-expanded", "false");
+        menuToggle?.setAttribute("aria-label", "Open menu");
+        mobileMenu?.setAttribute("aria-hidden", "true");
+        mobileMenu?.classList.remove("is-open");
+        document.body.classList.remove("menu-open");
+      };
+      menuToggle?.addEventListener("click", () => {
+        const open = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!open));
+        menuToggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+        mobileMenu?.setAttribute("aria-hidden", String(open));
+        mobileMenu?.classList.toggle("is-open", !open);
+        document.body.classList.toggle("menu-open", !open);
+      });
+      mobileMenu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
+    </script>
+  </body>
+</html>

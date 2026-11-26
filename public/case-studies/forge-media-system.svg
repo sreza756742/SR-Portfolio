@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Forge Media visual system</title><desc id="desc">A cobalt and warm off-white typographic visual study for Forge Media.</desc>
+  <rect width="1600" height="1000" fill="#f0eee8"/>
+  <rect x="860" width="740" height="1000" fill="#123cff"/>
+  <path d="M0 0h620L980 1000H0Z" fill="#ff2318"/>
+  <circle cx="1130" cy="510" r="210" fill="#f4f4f1"/>
+  <circle cx="1130" cy="510" r="120" fill="#123cff"/>
+  <path d="M90 135h480M90 170h310M90 205h400" stroke="#090909" stroke-width="15"/>
+  <text x="90" y="855" fill="#090909" font-family="Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-5">FORGE</text>
+  <text x="90" y="935" fill="#090909" font-family="Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-5">MEDIA</text>
+</svg>

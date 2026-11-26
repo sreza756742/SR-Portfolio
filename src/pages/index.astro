@@ -69,17 +69,18 @@ const process = [
       </a>
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#work">Work</a>
+        <a href="/portfolio">Portfolio</a>
         <a href="#about">Studio</a>
         <a href="#services">Services</a>
         <a href="#process">Process</a>
       </nav>
       <a class="contact-link" href="#contact">Contact <span aria-hidden="true">↘</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
-        <span>Menu</span>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span class="menu-icon" aria-hidden="true"></span>
       </button>
-      <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
         <a href="#work">Work</a>
+        <a href="/portfolio">Portfolio</a>
         <a href="#about">Studio</a>
         <a href="#services">Services</a>
         <a href="#process">Process</a>
@@ -203,7 +204,7 @@ const process = [
       </section>
 
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="contact-media" aria-hidden="true"><img src="/assets/art/hero-material.png" alt="" loading="lazy" /></div>
+        <div class="contact-media" aria-hidden="true"><img src="/assets/art/hero-material.png" alt="" loading="eager" /></div>
         <div class="contact-content shell" data-reveal>
           <p class="eyebrow">Have a project in mind?</p>
           <h2 id="contact-title">Let’s build something great together.</h2>
@@ -215,7 +216,7 @@ const process = [
     <footer class="site-footer shell">
       <div class="footer-top">
         <a class="brand-mark" href="#top" aria-label="Back to top">
-          <img src="/assets/brand/sanjid-r-wordmark-white.png" alt="" width="2400" height="671" loading="lazy" />
+          <img src="/assets/brand/sanjid-r-wordmark-white.png" alt="" width="2400" height="671" loading="eager" />
         </a>
         <p>Independent graphic designer<br />and web developer.</p>
         <a href="#top">Back to top ↑</a>
@@ -264,6 +265,8 @@ const process = [
       const mobileMenu = document.querySelector<HTMLElement>(".mobile-menu");
       const closeMenu = () => {
         menuToggle?.setAttribute("aria-expanded", "false");
+        menuToggle?.setAttribute("aria-label", "Open menu");
+        mobileMenu?.setAttribute("aria-hidden", "true");
         mobileMenu?.classList.remove("is-open");
         document.body.classList.remove("menu-open");
         smoother?.paused(false);
@@ -272,12 +275,13 @@ const process = [
       menuToggle?.addEventListener("click", () => {
         const open = menuToggle.getAttribute("aria-expanded") === "true";
         menuToggle.setAttribute("aria-expanded", String(!open));
+        menuToggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+        mobileMenu?.setAttribute("aria-hidden", String(open));
         mobileMenu?.classList.toggle("is-open", !open);
         document.body.classList.toggle("menu-open", !open);
         smoother?.paused(!open);
       });
 
-        const mm = gsap.matchMedia();
         ScrollTrigger.defaults({ invalidateOnRefresh: true });
 
         gsap.from(".hero-services, .hero-statement, .scroll-cue", {
@@ -352,13 +356,6 @@ const process = [
           });
         });
 
-        gsap.to(".hero-media img", {
-          yPercent: 12,
-          scale: 1.08,
-          ease: "none",
-          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.2 }
-        });
-
         gsap.utils.toArray<HTMLElement>("[data-project]").forEach((card) => {
           const image = card.querySelector<HTMLElement>(".project-media--detail img");
           if (image) {
@@ -376,14 +373,6 @@ const process = [
           yPercent: 8,
           ease: "none",
           scrollTrigger: { trigger: ".contact-section", start: "top bottom", end: "bottom top", scrub: 1.2 }
-        });
-
-        mm.add("(min-width: 900px)", () => {
-          gsap.to(".about-lead", {
-            xPercent: -8,
-            ease: "none",
-            scrollTrigger: { trigger: ".about-lead", start: "top 75%", end: "bottom 25%", scrub: 1 }
-          });
         });
 
         const refreshMotion = () => {

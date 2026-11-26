@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Gorgeous visual identity study</title><desc id="desc">A playful red and cobalt identity composition for Gorgeous.</desc>
+  <rect width="1600" height="1000" fill="#ff2318"/>
+  <path d="M0 0h1600v360c-240 80-430 30-650-100C680 130 430 90 0 250Z" fill="#123cff"/>
+  <path d="M0 760c300-180 470-160 730-20 270 145 480 160 870-30v290H0Z" fill="#f4f4f1"/>
+  <circle cx="1230" cy="470" r="180" fill="#f4f4f1"/>
+  <circle cx="1230" cy="470" r="105" fill="#ff2318"/>
+  <text x="90" y="600" fill="#090909" font-family="Arial, sans-serif" font-size="128" font-weight="700" letter-spacing="-8">GORGEOUS</text>
+</svg>
