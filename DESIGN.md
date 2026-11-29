@@ -19,6 +19,7 @@ An editorial, image-led portfolio influenced by the spatial confidence of Grid A
 ## Layout
 
 - Desktop navigation is a three-part fixed header: mark, centred navigation, contact.
+- Services in the header opens a compact dropdown listing Brand Identity and Web Design, each anchoring to its row in the Services section. The same two links appear as a nested group in the mobile menu.
 - Hero fills the viewport and balances service labels against the main statement.
 - Work uses two equal columns on desktop and one column on compact screens.
 - Section introductions use an oversized title paired with concise supporting copy.

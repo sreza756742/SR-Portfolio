@@ -72,7 +72,15 @@ const process = [
         <a href="#work">Work</a>
         <a href={`${base}portfolio/`}>Portfolio</a>
         <a href="#about">Studio</a>
-        <a href="#services">Services</a>
+        <div class="nav-dropdown" data-dropdown>
+          <a class="nav-dropdown-toggle" href="#services" aria-expanded="false" aria-controls="services-menu" aria-haspopup="true">
+            Services <span class="nav-caret" aria-hidden="true"></span>
+          </a>
+          <div class="nav-dropdown-menu" id="services-menu">
+            <a href="#service-brand-identity"><span aria-hidden="true">01</span>Brand Identity</a>
+            <a href="#service-web-design"><span aria-hidden="true">02</span>Web Design</a>
+          </div>
+        </div>
         <a href="#process">Process</a>
       </nav>
       <a class="contact-link" href="#contact">Contact <span aria-hidden="true">↘</span></a>
@@ -84,6 +92,10 @@ const process = [
         <a href={`${base}portfolio/`}>Portfolio</a>
         <a href="#about">Studio</a>
         <a href="#services">Services</a>
+        <div class="mobile-sub">
+          <a href="#service-brand-identity">Brand Identity</a>
+          <a href="#service-web-design">Web Design</a>
+        </div>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -170,7 +182,7 @@ const process = [
         </div>
         <div class="service-list">
           {services.map(([number, title, body]) => (
-            <article class="service-row" data-service>
+            <article class="service-row" data-service id={`service-${title.toLowerCase().replace(/\s+/g, "-")}`}>
               <span class="service-number">{number}</span>
               <h3>{title}</h3>
               <p>{body}</p>
@@ -248,17 +260,30 @@ const process = [
         normalizeScroll: true
       });
 
+      let closeDropdown: (() => void) | null = null;
+
+      const scrollToTarget = (target: Element) => {
+        const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 0;
+        const offset = target.classList.contains("service-row") ? Math.round(headerHeight) + 8 : 0;
+        if (smoother) {
+          if (offset && typeof smoother.offset === "function") {
+            smoother.scrollTo(smoother.offset(target, "top top") - offset, true);
+          } else {
+            smoother.scrollTo(target, true, "top top");
+          }
+        } else {
+          (target as HTMLElement).scrollIntoView({ behavior: "smooth" });
+        }
+      };
+
       document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", (event) => {
           const target = document.querySelector(anchor.hash);
           if (!target) return;
           event.preventDefault();
           closeMenu();
-          if (smoother) {
-            smoother.scrollTo(target, true, "top top");
-          } else {
-            target.scrollIntoView({ behavior: "smooth" });
-          }
+          closeDropdown?.();
+          scrollToTarget(target);
         });
       });
 
@@ -282,6 +307,35 @@ const process = [
         document.body.classList.toggle("menu-open", !open);
         smoother?.paused(!open);
       });
+
+      const dropdown = document.querySelector<HTMLElement>("[data-dropdown]");
+      if (dropdown) {
+        const dropdownToggle = dropdown.querySelector<HTMLAnchorElement>(".nav-dropdown-toggle");
+        const dropdownMenu = dropdown.querySelector<HTMLElement>(".nav-dropdown-menu");
+        const setDropdown = (open: boolean) => {
+          dropdownToggle?.setAttribute("aria-expanded", String(open));
+          dropdown.classList.toggle("is-open", open);
+          document.body.classList.toggle("nav-open", open);
+        };
+        closeDropdown = () => setDropdown(false);
+
+        dropdownToggle?.addEventListener("click", () => setDropdown(false));
+        dropdown.addEventListener("focusin", () => setDropdown(true));
+        dropdown.addEventListener("mouseenter", () => setDropdown(true));
+        dropdown.addEventListener("mouseleave", () => setDropdown(false));
+        dropdownMenu?.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => setDropdown(false));
+        });
+        dropdown.addEventListener("focusout", () => {
+          window.setTimeout(() => { if (!dropdown.contains(document.activeElement)) setDropdown(false); }, 0);
+        });
+        document.addEventListener("click", (event) => {
+          if (!dropdown.contains(event.target as Node)) setDropdown(false);
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") setDropdown(false);
+        });
+      }
 
         ScrollTrigger.defaults({ invalidateOnRefresh: true });
 
@@ -376,12 +430,32 @@ const process = [
           scrollTrigger: { trigger: ".contact-section", start: "top bottom", end: "bottom top", scrub: 1.2 }
         });
 
-        const refreshMotion = () => {
-          ScrollTrigger.refresh();
+        const initialHash = window.location.hash;
+        let hashSettled = false;
+        const settleHash = () => {
+          if (hashSettled || initialHash.length < 2) return;
+          try {
+            const target = document.querySelector(initialHash);
+            if (target) scrollToTarget(target);
+          } catch {
+            /* ignore malformed hash */
+          }
         };
 
+        const refreshMotion = () => {
+          ScrollTrigger.refresh();
+          settleHash();
+        };
+
+        ["wheel", "touchstart", "keydown", "mousedown"].forEach((type) => {
+          window.addEventListener(type, () => { hashSettled = true; }, { once: true, passive: true });
+        });
+
         requestAnimationFrame(() => requestAnimationFrame(refreshMotion));
-        window.addEventListener("load", refreshMotion, { once: true });
+        window.addEventListener("load", () => {
+          refreshMotion();
+          window.setTimeout(() => { hashSettled = true; }, 1200);
+        }, { once: true });
         document.fonts?.ready.then(refreshMotion);
         document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((image) => {
           if (!image.complete) image.addEventListener("load", refreshMotion, { once: true });

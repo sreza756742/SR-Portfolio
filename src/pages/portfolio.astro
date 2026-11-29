@@ -71,7 +71,15 @@ const capabilities = [
         <a href={base}>Home</a>
         <a href={`${base}portfolio/`} aria-current="page">Portfolio</a>
         <a href={`${base}#about`}>Studio</a>
-        <a href={`${base}#services`}>Services</a>
+        <div class="nav-dropdown" data-dropdown>
+          <a class="nav-dropdown-toggle" href={`${base}#services`} aria-expanded="false" aria-controls="services-menu" aria-haspopup="true">
+            Services <span class="nav-caret" aria-hidden="true"></span>
+          </a>
+          <div class="nav-dropdown-menu" id="services-menu">
+            <a href={`${base}#service-brand-identity`}><span aria-hidden="true">01</span>Brand Identity</a>
+            <a href={`${base}#service-web-design`}><span aria-hidden="true">02</span>Web Design</a>
+          </div>
+        </div>
       </nav>
       <a class="contact-link" href={`${base}#contact`}>Contact <span aria-hidden="true">↘</span></a>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="portfolio-mobile-menu">
@@ -82,6 +90,10 @@ const capabilities = [
         <a href={`${base}portfolio/`} aria-current="page">Portfolio</a>
         <a href={`${base}#about`}>Studio</a>
         <a href={`${base}#services`}>Services</a>
+        <div class="mobile-sub">
+          <a href={`${base}#service-brand-identity`}>Brand Identity</a>
+          <a href={`${base}#service-web-design`}>Web Design</a>
+        </div>
         <a href={`${base}#contact`}>Contact</a>
       </nav>
     </header>
@@ -194,6 +206,34 @@ const capabilities = [
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") closeMenu();
       });
+
+      const dropdown = document.querySelector<HTMLElement>("[data-dropdown]");
+      if (dropdown) {
+        const dropdownToggle = dropdown.querySelector<HTMLAnchorElement>(".nav-dropdown-toggle");
+        const dropdownMenu = dropdown.querySelector<HTMLElement>(".nav-dropdown-menu");
+        const setDropdown = (open: boolean) => {
+          dropdownToggle?.setAttribute("aria-expanded", String(open));
+          dropdown.classList.toggle("is-open", open);
+          document.body.classList.toggle("nav-open", open);
+        };
+
+        dropdownToggle?.addEventListener("click", () => setDropdown(false));
+        dropdown.addEventListener("focusin", () => setDropdown(true));
+        dropdown.addEventListener("mouseenter", () => setDropdown(true));
+        dropdown.addEventListener("mouseleave", () => setDropdown(false));
+        dropdownMenu?.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => setDropdown(false));
+        });
+        dropdown.addEventListener("focusout", () => {
+          window.setTimeout(() => { if (!dropdown.contains(document.activeElement)) setDropdown(false); }, 0);
+        });
+        document.addEventListener("click", (event) => {
+          if (!dropdown.contains(event.target as Node)) setDropdown(false);
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") setDropdown(false);
+        });
+      }
     </script>
   </body>
 </html>
