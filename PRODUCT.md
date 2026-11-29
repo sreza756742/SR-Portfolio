@@ -37,7 +37,7 @@ The site is primarily evaluated visually and quickly, often from a link shared d
 ## Brand Commitments
 
 - Name: Sanjid R.
-- Services: brand identity, art direction, and website design.
+- Services: brand identity and website design.
 - The supplied references establish a preference for assertive editorial typography, black-led contrast, large imagery, asymmetrical layouts, and restrained navigation.
 - The finished work must remain distinct from the references and must not reproduce their brand, copy, or exact compositions.
 

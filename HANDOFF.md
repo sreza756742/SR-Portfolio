@@ -149,7 +149,7 @@ The public Netlify URL is `https://sanjid-r-portfolio.netlify.app/`, but it is c
 - Board-style contained presentation for Effulgent and Forge Media
 - Detail-style cover crops for Gorgeous and Sanjid R Identity
 - Studio/about section with image, biography, and facts
-- Four services rows
+- Two services rows
 - Four-step process using one sprite-like process image with CSS crops
 - Contact banner and email CTA
 - Responsive layouts at `<900px` and `<640px`
